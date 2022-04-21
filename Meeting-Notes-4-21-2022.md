@@ -41,3 +41,29 @@ When it reaches a certain number of
 The dial that goes out of range
 
 Use dial order specified in config file to determine which one drifts out of range
+
+Add main menu where the researcher can generate config files (p1.toml, p2.toml, etc.) from a template file, choose a config file to run. The researcher will be able to end the session and restore back to the main menu with a special set of keystrokes. From there they can click a button to advance to the `p'th +1` config file. 
+
+## New config example:
+```
+# specifies the number of trials (length of list), and the order by referencing the name
+dial_order = [1, 2, 4, 3, 5]
+participant_number = 99
+# generates 99.csv results file
+
+[[dials]]
+name = 1
+alarm = 1
+start = 200.0#units 
+end = 4200.0#min and max
+rate = 500.0
+
+[[dials]]
+name = 2
+alarm = 2
+start = 400.0
+end = 4400.0
+rate = 50.0
+
+...
+```
